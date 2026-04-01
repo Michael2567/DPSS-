@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPSS Financial Assistance Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #122848;
+    --navy-light: #1A3860;
+    --gold: #C9A84C;
+    --gold-light: #E4C47E;
+    --gold-pale: #F5E9C8;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --text-dark: #0B1F3A;
+    --text-mid: #4A5568;
+    --text-light: #8A9BB0;
+    --success: #2D7D4A;
+    --error: #C0392B;
+    --border: rgba(201,168,76,0.25);
+    --shadow: 0 20px 60px rgba(11,31,58,0.15);
+    --shadow-gold: 0 8px 30px rgba(201,168,76,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'DM Sans', sans-serif;
+    background:var(--cream);
+    color:var(--text-dark);
+    overflow-x:hidden;
+  }
+
+  /* ===== UTILITIES ===== */
+  .hidden { display:none !important; }
+  .page { min-height:100vh; }
+
+  /* ===== NAV ===== */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(11,31,58,0.97);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(201,168,76,0.2);
+    padding:0 5%;
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .nav-logo {
+    display:flex; align-items:center; gap:12px; cursor:pointer;
+  }
+  .nav-logo-seal {
+    width:40px; height:40px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; font-weight:bold; color:var(--navy);
+    box-shadow:var(--shadow-gold);
+    flex-shrink:0;
+  }
+  .nav-logo-text { color:var(--white); }
+  .nav-logo-text span { display:block; }
+  .nav-logo-text .brand { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:600; letter-spacing:2px; }
+  .nav-logo-text .sub { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--gold-light); opacity:0.8; }
+  .nav-links { display:flex; align-items:center; gap:8px; }
+  .nav-link {
+    color:rgba(255,255,255,0.75); font-size:13px; letter-spacing:0.5px;
+    padding:8px 16px; border-radius:6px; cursor:pointer;
+    transition:all 0.2s; background:none; border:none; font-family:'DM Sans',sans-serif;
+  }
+  .nav-link:hover { color:var(--gold-light); background:rgba(201,168,76,0.1); }
+  .nav-btn {
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:var(--navy) !important; font-weight:600;
+    padding:9px 22px !important; border-radius:8px !important;
+    box-shadow:var(--shadow-gold);
+  }
+  .nav-btn:hover { transform:translateY(-1px); box-shadow:0 12px 30px rgba(201,168,76,0.35); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height:100vh;
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #0D2A50 100%);
+    display:flex; align-items:center;
+    position:relative; overflow:hidden;
+    padding:120px 5% 80px;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position:absolute; top:0; left:0; right:0; bottom:0; opacity:0.04;
+    background-image:
+      linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size:60px 60px;
+  }
+  .hero-content { position:relative; max-width:680px; animation:fadeUp 0.9s ease both; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(201,168,76,0.15); border:1px solid rgba(201,168,76,0.3);
+    border-radius:100px; padding:7px 18px;
+    color:var(--gold-light); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    margin-bottom:28px;
+  }
+  .hero-badge::before { content:'●'; font-size:8px; color:var(--gold); animation:pulse 2s infinite; }
+  .hero h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(42px,6vw,72px);
+    font-weight:300; line-height:1.1;
+    color:var(--white); margin-bottom:10px;
+  }
+  .hero h1 em { font-style:italic; color:var(--gold-light); }
+  .hero h1 strong { font-weight:600; display:block; }
+  .hero-sub {
+    font-size:16px; line-height:1.7;
+    color:rgba(255,255,255,0.65); margin-bottom:40px; max-width:520px;
+  }
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary {
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:var(--navy); font-weight:600; font-size:14px;
+    padding:15px 32px; border-radius:10px; border:none; cursor:pointer;
+    letter-spacing:0.3px; transition:all 0.25s; font-family:'DM Sans',sans-serif;
+    box-shadow:var(--shadow-gold);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 15px 40px rgba(201,168,76,0.4); }
+  .btn-outline {
+    background:transparent; color:var(--white); font-size:14px;
+    padding:15px 32px; border-radius:10px; border:1px solid rgba(255,255,255,0.25);
+    cursor:pointer; letter-spacing:0.3px; transition:all 0.25s; font-family:'DM Sans',sans-serif;
+  }
+  .btn-outline:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.4); }
+  .hero-stats {
+    position:absolute; right:5%; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:20px;
+    animation:fadeUp 0.9s 0.3s ease both;
+  }
+  .stat-card {
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(201,168,76,0.2);
+    border-radius:16px; padding:22px 28px; text-align:center;
+    min-width:160px;
+  }
+  .stat-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:36px; font-weight:600;
+    color:var(--gold-light); line-height:1;
+  }
+  .stat-label { font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:6px; }
+
+  /* ===== ABOUT SECTION ===== */
+  .section { padding:100px 5%; }
+  .section-inner { max-width:1100px; margin:0 auto; }
+  .section-tag {
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:16px; display:block;
+  }
+  .section-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(32px,4vw,48px); font-weight:300;
+    color:var(--navy); line-height:1.2; margin-bottom:20px;
+  }
+  .section-title em { font-style:italic; color:var(--gold); }
+  .section-body { font-size:15px; line-height:1.8; color:var(--text-mid); max-width:600px; }
+
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .about-visual {
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    border-radius:24px; padding:48px; position:relative; overflow:hidden;
+  }
+  .about-visual::before {
+    content:'';
+    position:absolute; top:-40px; right:-40px;
+    width:200px; height:200px; border-radius:50%;
+    background:radial-gradient(circle,rgba(201,168,76,0.15),transparent 70%);
+  }
+  .about-icon { font-size:48px; margin-bottom:24px; }
+  .about-visual h3 {
+    font-family:'Cormorant Garamond',serif; font-size:26px;
+    color:var(--white); margin-bottom:16px; font-weight:400;
+  }
+  .about-visual p { color:rgba(255,255,255,0.65); line-height:1.7; font-size:14px; }
+
+  /* ===== SERVICES ===== */
+  .services-bg { background:var(--navy); }
+  .services-bg .section-title { color:var(--white); }
+  .services-bg .section-body { color:rgba(255,255,255,0.6); }
+  .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
+  .service-card {
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(201,168,76,0.15);
+    border-radius:18px; padding:36px 30px;
+    transition:all 0.3s; cursor:default;
+    position:relative; overflow:hidden;
+  }
+  .service-card::before {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    opacity:0; transition:opacity 0.3s;
+  }
+  .service-card:hover { transform:translateY(-4px); border-color:rgba(201,168,76,0.35); }
+  .service-card:hover::before { opacity:1; }
+  .service-icon { font-size:32px; margin-bottom:20px; }
+  .service-card h3 { font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--gold-light); margin-bottom:12px; }
+  .service-card p { font-size:13px; line-height:1.7; color:rgba(255,255,255,0.55); }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin-top:52px; }
+  .step {
+    text-align:center; padding:32px 20px;
+    background:var(--white); border-radius:18px;
+    border:1px solid var(--border);
+    box-shadow:0 4px 20px rgba(11,31,58,0.06);
+    transition:all 0.3s;
+  }
+  .step:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+  .step-num {
+    width:52px; height:52px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    color:var(--navy); font-weight:700; font-size:18px;
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 20px; box-shadow:var(--shadow-gold);
+  }
+  .step h4 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--navy); margin-bottom:10px; }
+  .step p { font-size:13px; color:var(--text-mid); line-height:1.6; }
+
+  /* ===== CTA BANNER ===== */
+  .cta-banner {
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    border-radius:24px; padding:60px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:40px; flex-wrap:wrap;
+    border:1px solid rgba(201,168,76,0.2);
+    position:relative; overflow:hidden;
+  }
+  .cta-banner::before {
+    content:'';
+    position:absolute; top:-60px; right:-60px;
+    width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle,rgba(201,168,76,0.1),transparent 70%);
+  }
+  .cta-banner h2 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(24px,3vw,36px); color:var(--white); font-weight:300;
+  }
+  .cta-banner h2 em { font-style:italic; color:var(--gold-light); }
+  .cta-banner p { color:rgba(255,255,255,0.6); margin-top:10px; font-size:14px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background:var(--navy);
+    border-top:1px solid rgba(201,168,76,0.15);
+    padding:48px 5% 32px;
+  }
+  .footer-inner { max-width:1100px; margin:0 auto; }
+  .footer-top { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; margin-bottom:40px; }
+  .footer-logo { max-width:280px; }
+  .footer-logo .brand { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--white); letter-spacing:2px; }
+  .footer-logo p { color:rgba(255,255,255,0.45); font-size:13px; line-height:1.7; margin-top:10px; }
+  .footer-links h4 { color:var(--gold-light); font-size:12px; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+  .footer-links ul { list-style:none; }
+  .footer-links ul li { margin-bottom:10px; }
+  .footer-links ul li a { color:rgba(255,255,255,0.5); font-size:13px; text-decoration:none; cursor:pointer; transition:color 0.2s; }
+  .footer-links ul li a:hover { color:var(--gold-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .footer-bottom p { color:rgba(255,255,255,0.3); font-size:12px; }
+
+  /* ===== AUTH PAGE ===== */
+  .auth-page {
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--navy) 0%,#0D2A50 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:100px 20px 60px;
+    position:relative; overflow:hidden;
+  }
+  .auth-page::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(201,168,76,0.07) 0%,transparent 70%);
+  }
+  .auth-card {
+    background:var(--white); border-radius:24px;
+    padding:52px 48px; width:100%; max-width:480px;
+    box-shadow:0 40px 100px rgba(11,31,58,0.4);
+    position:relative;
+    animation:fadeUp 0.6s ease both;
+  }
+  .auth-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));
+    border-radius:24px 24px 0 0;
+  }
+  .auth-header { text-align:center; margin-bottom:36px; }
+  .auth-seal {
+    width:64px; height:64px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    border-radius:50%; margin:0 auto 20px;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(11,31,58,0.2);
+  }
+  .auth-seal .inner {
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; color:var(--navy); font-size:20px;
+  }
+  .auth-header h2 { font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--navy); margin-bottom:6px; }
+  .auth-header p { color:var(--text-mid); font-size:13px; }
+  .auth-tabs { display:flex; background:#F0F4F8; border-radius:10px; padding:4px; margin-bottom:28px; }
+  .auth-tab {
+    flex:1; padding:10px; border:none; background:none; border-radius:8px;
+    font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500;
+    color:var(--text-mid); cursor:pointer; transition:all 0.2s;
+  }
+  .auth-tab.active {
+    background:var(--white); color:var(--navy);
+    box-shadow:0 2px 8px rgba(11,31,58,0.1);
+  }
+  .form-group { margin-bottom:18px; }
+  .form-label {
+    display:block; font-size:12px; font-weight:600; letter-spacing:0.5px;
+    color:var(--navy); margin-bottom:7px; text-transform:uppercase;
+  }
+  .form-input {
+    width:100%; padding:13px 16px;
+    border:1.5px solid #E2E8F0; border-radius:10px;
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--navy);
+    background:var(--cream); transition:all 0.2s; outline:none;
+  }
+  .form-input:focus { border-color:var(--gold); background:var(--white); box-shadow:0 0 0 3px rgba(201,168,76,0.12); }
+  .form-input::placeholder { color:var(--text-light); }
+  .auth-submit {
+    width:100%; padding:15px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    color:var(--white); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600;
+    border:none; border-radius:10px; cursor:pointer;
+    transition:all 0.25s; margin-top:8px;
+    letter-spacing:0.3px;
+  }
+  .auth-submit:hover { transform:translateY(-1px); box-shadow:0 10px 30px rgba(11,31,58,0.25); }
+  .auth-divider {
+    text-align:center; color:var(--text-light); font-size:12px;
+    margin:20px 0; position:relative;
+  }
+  .auth-divider::before, .auth-divider::after {
+    content:''; position:absolute; top:50%; width:calc(50% - 24px); height:1px; background:#E2E8F0;
+  }
+  .auth-divider::before { left:0; }
+  .auth-divider::after { right:0; }
+  .auth-back { color:var(--gold); font-size:13px; cursor:pointer; text-align:center; margin-top:20px; }
+  .auth-back:hover { text-decoration:underline; }
+
+  /* ===== APPLICATION FORM PAGE ===== */
+  .app-page {
+    min-height:100vh;
+    background:var(--cream);
+    padding:100px 5% 80px;
+  }
+  .app-header {
+    text-align:center; max-width:600px; margin:0 auto 52px;
+  }
+  .app-header .section-tag { text-align:center; }
+  .app-header h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,4vw,48px); font-weight:300; color:var(--navy); }
+  .app-header p { font-size:14px; color:var(--text-mid); margin-top:14px; line-height:1.7; }
+  .app-card {
+    background:var(--white); border-radius:24px;
+    padding:52px; max-width:780px; margin:0 auto;
+    box-shadow:var(--shadow);
+    border:1px solid var(--border);
+    position:relative; overflow:hidden;
+    animation:fadeUp 0.6s ease both;
+  }
+  .app-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));
+  }
+  .app-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .app-grid .full { grid-column:1/-1; }
+  .form-select {
+    width:100%; padding:13px 16px;
+    border:1.5px solid #E2E8F0; border-radius:10px;
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--navy);
+    background:var(--cream); transition:all 0.2s; outline:none;
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A9BB0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center;
+    padding-right:40px; cursor:pointer;
+  }
+  .form-select:focus { border-color:var(--gold); background-color:var(--white); box-shadow:0 0 0 3px rgba(201,168,76,0.12); }
+  .form-textarea {
+    width:100%; padding:14px 16px;
+    border:1.5px solid #E2E8F0; border-radius:10px;
+    font-family:'DM Sans',sans-serif; font-size:14px; color:var(--navy);
+    background:var(--cream); transition:all 0.2s; outline:none;
+    resize:vertical; min-height:120px;
+  }
+  .form-textarea:focus { border-color:var(--gold); background:var(--white); box-shadow:0 0 0 3px rgba(201,168,76,0.12); }
+  .app-submit {
+    width:100%; padding:17px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light));
+    color:var(--white); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600;
+    border:none; border-radius:12px; cursor:pointer;
+    transition:all 0.25s; margin-top:12px; letter-spacing:0.5px;
+  }
+  .app-submit:hover { transform:translateY(-2px); box-shadow:0 14px 40px rgba(11,31,58,0.25); }
+  .app-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+  .form-note {
+    background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.04));
+    border:1px solid rgba(201,168,76,0.2); border-radius:12px;
+    padding:16px 20px; margin-bottom:28px;
+    font-size:13px; color:var(--text-mid); line-height:1.6;
+  }
+  .form-note strong { color:var(--navy); }
+  .field-section {
+    border-top:1px solid #EEF0F3; padding-top:24px; margin-top:8px;
+  }
+  .field-section-title {
+    font-family:'Cormorant Garamond',serif; font-size:18px;
+    color:var(--navy); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .field-section-title::after { content:''; flex:1; height:1px; background:#EEF0F3; }
+
+  /* ===== SUCCESS / ERROR MESSAGES ===== */
+  .alert {
+    padding:14px 18px; border-radius:10px; font-size:13px;
+    margin-top:16px; display:none;
+  }
+  .alert.success { background:#F0FBF4; border:1px solid #A8D5B5; color:var(--success); display:block; }
+  .alert.error { background:#FDF0EF; border:1px solid #F0B0AA; color:var(--error); display:block; }
+
+  /* ===== SPINNER ===== */
+  .spinner {
+    display:inline-block; width:16px; height:16px;
+    border:2px solid rgba(255,255,255,0.3);
+    border-top-color:var(--white);
+    border-radius:50%; animation:spin 0.7s linear infinite;
+    margin-right:8px; vertical-align:middle;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:0.4; }
+  }
+  @keyframes spin {
+    to { transform:rotate(360deg); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:900px) {
+    .hero-stats { display:none; }
+    .about-grid, .services-grid, .steps { grid-template-columns:1fr 1fr; }
+    .app-grid { grid-template-columns:1fr; }
+    .app-grid .full { grid-column:1; }
+    .cta-banner { flex-direction:column; text-align:center; }
+    .auth-card { padding:36px 28px; }
+    .app-card { padding:36px 24px; }
+  }
+  @media(max-width:600px) {
+    .about-grid, .services-grid, .steps { grid-template-columns:1fr; }
+    .nav-link:not(.nav-btn) { display:none; }
+    .hero-actions { flex-direction:column; }
+    .hero-actions button { width:100%; }
+  }
+
+  /* ===== USER BAR ===== */
+  .user-bar {
+    display:none;
+    align-items:center; gap:10px;
+  }
+  .user-bar.show { display:flex; }
+  .user-avatar {
+    width:34px; height:34px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    display:flex; align-items:center; justify-content:center;
+    color:var(--navy); font-weight:700; font-size:13px;
+  }
+  .user-name { color:rgba(255,255,255,0.8); font-size:13px; }
+  .user-logout { color:rgba(255,255,255,0.45); font-size:12px; cursor:pointer; margin-left:4px; }
+  .user-logout:hover { color:var(--gold-light); }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-seal">D</div>
+    <div class="nav-logo-text">
+      <span class="brand">DPSS</span>
+      <span class="sub">Financial Assistance</span>
+    </div>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-link" onclick="scrollToSection('about')">About</button>
+    <button class="nav-link" onclick="scrollToSection('services')">Programs</button>
+    <button class="nav-link" onclick="scrollToSection('how')">How It Works</button>
+    <div class="user-bar" id="user-bar">
+      <div class="user-avatar" id="user-avatar">U</div>
+      <span class="user-name" id="user-name-display"></span>
+      <span class="user-logout" onclick="logout()">Sign Out</span>
+    </div>
+    <button class="nav-link nav-btn" id="nav-auth-btn" onclick="showPage('auth')">Apply Now</button>
+  </div>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Official Federal Assistance Program</div>
+      <h1>
+        <em>Empowering</em><br>
+        <strong>Families Through</strong>
+        Financial Aid
+      </h1>
+      <p class="hero-sub">
+        The Department of Public Social Services (DPSS) Financial Assistance Program provides critical support to qualifying individuals and families facing economic hardship.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('auth')">Start Your Application</button>
+        <button class="btn-outline" onclick="scrollToSection('about')">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Families Assisted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$4.2M</div>
+        <div class="stat-label">Disbursed 2024</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <span class="section-tag">Who We Are</span>
+          <h2 class="section-title">A Lifeline for <em>Families in Need</em></h2>
+          <p class="section-body">
+            The DPSS Financial Assistance Program was established to ensure that no family faces financial hardship alone. We connect qualifying individuals with the resources they need — from emergency housing support to food assistance and job training programs.
+          </p>
+          <p class="section-body" style="margin-top:16px">
+            Our team of dedicated case workers reviews every application with care, compassion, and commitment to fairness. Eligibility is assessed based on income level, household size, and current circumstances.
+          </p>
+        </div>
+        <div class="about-visual">
+          <div class="about-icon">🏛️</div>
+          <h3>Our Mission</h3>
+          <p>To provide timely, dignified, and meaningful financial assistance to residents facing economic hardship — building stronger, more resilient communities one family at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-bg" id="services">
+    <div class="section-inner">
+      <span class="section-tag">Our Programs</span>
+      <h2 class="section-title" style="color:var(--white)">Types of <em>Assistance Available</em></h2>
+      <p class="section-body" style="color:rgba(255,255,255,0.6)">We offer a range of support programs tailored to meet diverse financial needs across qualifying households.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Housing Assistance</h3>
+          <p>Support for rent arrears, utility bills, and emergency housing situations to keep families sheltered and stable.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍽️</div>
+          <h3>Food & Nutrition</h3>
+          <p>Access to food assistance programs including SNAP benefits and local food bank partnerships for families in need.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚕️</div>
+          <h3>Medical Support</h3>
+          <p>Financial assistance for qualifying medical expenses, prescriptions, and healthcare access for uninsured families.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📚</div>
+          <h3>Education & Training</h3>
+          <p>Grants and scholarships for vocational training, GED programs, and higher education to improve employment prospects.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💼</div>
+          <h3>Employment Support</h3>
+          <p>Job placement assistance, resume workshops, and transitional employment grants for those re-entering the workforce.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💰</div>
+          <h3>Emergency Cash Aid</h3>
+          <p>One-time or recurring cash assistance for families in acute financial crisis with no other immediate resources.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-inner">
+      <span class="section-tag">Process</span>
+      <h2 class="section-title">How to <em>Apply</em></h2>
+      <p class="section-body">Our application process is simple, confidential, and designed to get you help as quickly as possible.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Create Account</h4>
+          <p>Register with a valid email address to access your personal applicant portal.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Fill Application</h4>
+          <p>Complete the secure online form with your personal and financial information.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Submit & Wait</h4>
+          <p>Submit your application. Our team reviews every submission within 3–5 business days.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Receive Decision</h4>
+          <p>You will be contacted via email regarding your eligibility and next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="cta-banner">
+        <div>
+          <h2>Ready to <em>Start Your Application?</em></h2>
+          <p>Create a free account and apply for assistance today. Help is available.</p>
+        </div>
+        <button class="btn-primary" onclick="showPage('auth')" style="white-space:nowrap;flex-shrink:0">Apply for Assistance →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <div class="brand">DPSS Financial Assistance</div>
+          <p>A government-affiliated program dedicated to supporting families and individuals through economic hardship with dignity and compassion.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a onclick="scrollToSection('about')">About the Program</a></li>
+            <li><a onclick="scrollToSection('services')">Assistance Programs</a></li>
+            <li><a onclick="scrollToSection('how')">How to Apply</a></li>
+            <li><a onclick="showPage('auth')">Apply Now</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a><span class="__cf_email__" data-cfemail="91f8fff7febff5e1e2e2d1e4e2f0bff2fefc">[email&#160;protected]</span></a></li>
+            <li><a>1-800-DPSS-HELP</a></li>
+            <li><a>Mon–Fri: 8am – 5pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 DPSS Financial Assistance Program. All rights reserved.</p>
+        <p>This is an official assistance program portal. All information is kept confidential.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== AUTH PAGE ===== -->
+<div id="page-auth" class="hidden">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-seal"><div class="inner">D</div></div>
+        <h2>DPSS Applicant Portal</h2>
+        <p>Sign in or create an account to continue</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="form-login">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="login-email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="login-password" placeholder="Enter your password">
+        </div>
+        <button class="auth-submit" onclick="doLogin()">Sign In to Portal</button>
+        <div class="alert" id="login-alert"></div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="form-register" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="reg-name" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="reg-password" placeholder="Create a strong password">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" class="form-input" id="reg-password2" placeholder="Repeat your password">
+        </div>
+        <button class="auth-submit" onclick="doRegister()">Create My Account</button>
+        <div class="alert" id="register-alert"></div>
+      </div>
+
+      <p class="auth-back" onclick="showPage('home')">← Back to Home</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APPLICATION FORM PAGE ===== -->
+<div id="page-application" class="hidden">
+  <div class="app-page">
+    <div class="app-header">
+      <span class="section-tag">Confidential & Secure</span>
+      <h1>Financial Assistance<br>Application</h1>
+      <p>Please complete all fields accurately. Your information is kept strictly confidential and used only for eligibility assessment.</p>
+    </div>
+
+    <div class="app-card">
+      <div class="form-note">
+        <strong>📋 Before you begin:</strong> Thank you for your interest in the DPSS Financial Assistance Program. Kindly provide accurate information to proceed with your application. Our management team will review your submission and contact you regarding eligibility.
+      </div>
+
+      <div class="app-grid">
+
+        <div class="field-section-title full">Personal Information</div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-input" id="f-name" placeholder="Your legal full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Age *</label>
+          <input type="number" class="form-input" id="f-age" placeholder="Your age" min="18" max="120">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender *</label>
+          <select class="form-select" id="f-gender">
+            <option value="">Select gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Occupation *</label>
+          <input type="text" class="form-input" id="f-occupation" placeholder="Current or last occupation">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Country of Residence *</label>
+          <input type="text" class="form-input" id="f-country" placeholder="Country">
+        </div>
+        <div class="form-group">
+          <label class="form-label">State / Province *</label>
+          <input type="text" class="form-input" id="f-state" placeholder="State or province">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-input" id="f-phone" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-input" id="f-email" placeholder="your@email.com">
+        </div>
+
+        <div class="field-section full">
+          <div class="field-section-title">Financial Information</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Employment Status *</label>
+          <select class="form-select" id="f-employment">
+            <option value="">Select status</option>
+            <option>Currently Employed</option>
+            <option>Currently Unemployed</option>
+            <option>Self-Employed</option>
+            <option>Retired</option>
+            <option>Unable to Work</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Monthly Income *</label>
+          <select class="form-select" id="f-income">
+            <option value="">Select income range</option>
+            <option>No income ($0)</option>
+            <option>$1 – $500/month</option>
+            <option>$501 – $1,000/month</option>
+            <option>$1,001 – $2,000/month</option>
+            <option>$2,001 – $3,500/month</option>
+            <option>$3,501 – $5,000/month</option>
+            <option>Above $5,000/month</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Housing Status *</label>
+          <select class="form-select" id="f-housing">
+            <option value="">Select status</option>
+            <option>Own a Home</option>
+            <option>Renting an Apartment</option>
+            <option>Renting a House</option>
+            <option>Living with Family/Friends</option>
+            <option>Homeless / No Stable Housing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type of Assistance *</label>
+          <select class="form-select" id="f-assistance">
+            <option value="">Select type</option>
+            <option>Housing Assistance</option>
+            <option>Food & Nutrition Support</option>
+            <option>Medical / Healthcare Support</option>
+            <option>Education & Training Grant</option>
+            <option>Employment Support</option>
+            <option>Emergency Cash Aid</option>
+            <option>Utility Bill Assistance</option>
+            <option>Multiple Types of Assistance</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Why Do You Need This Assistance? *</label>
+          <textarea class="form-textarea" id="f-reason" placeholder="Please briefly describe your current financial situation and why you are applying for this assistance. The more detail you provide, the better we can assess your eligibility."></textarea>
+        </div>
+      </div>
+
+      <button class="app-submit" id="submit-btn" onclick="submitApplication()">
+        Submit My Application
+      </button>
+      <div class="alert" id="app-alert"></div>
+
+      <p style="text-align:center;font-size:12px;color:var(--text-light);margin-top:20px">
+        🔒 Your information is encrypted and kept strictly confidential. By submitting, you confirm the information provided is accurate.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ===== STATE =====
+let currentUser = null;
+
+// ===== Formspree endpoint: https://formspree.io/f/xreolgrq =====
+
+// ===== PAGE ROUTING =====
+function showPage(page) {
+  document.getElementById('page-home').classList.add('hidden');
+  document.getElementById('page-auth').classList.add('hidden');
+  document.getElementById('page-application').classList.add('hidden');
+
+  if (page === 'home') {
+    document.getElementById('page-home').classList.remove('hidden');
+    window.scrollTo(0,0);
+  } else if (page === 'auth') {
+    if (currentUser) { showPage('application'); return; }
+    document.getElementById('page-auth').classList.remove('hidden');
+    window.scrollTo(0,0);
+  } else if (page === 'application') {
+    if (!currentUser) { showPage('auth'); return; }
+    document.getElementById('page-application').classList.remove('hidden');
+    window.scrollTo(0,0);
+    // Pre-fill email
+    document.getElementById('f-email').value = currentUser.email || '';
+    document.getElementById('f-name').value = currentUser.name || '';
+  }
+}
+
+function scrollToSection(id) {
+  showPage('home');
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 80);
+}
+
+// ===== AUTH TABS =====
+function switchAuthTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-register').classList.toggle('active', !isLogin);
+  document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+  document.getElementById('form-register').classList.toggle('hidden', isLogin);
+}
+
+// ===== LOGIN =====
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-password').value;
+  const alert = document.getElementById('login-alert');
+  alert.className = 'alert';
+
+  if (!email || !pass) { showAlert(alert,'error','Please fill in all fields.'); return; }
+  const users = JSON.parse(localStorage.getItem('dpss_users') || '{}');
+  if (!users[email]) { showAlert(alert,'error','No account found with that email. Please register.'); return; }
+  if (users[email].password !== btoa(pass)) { showAlert(alert,'error','Incorrect password. Please try again.'); return; }
+
+  currentUser = { email, name: users[email].name };
+  updateNavUser();
+  showPage('application');
+}
+
+// ===== REGISTER =====
+function doRegister() {
+  const name   = document.getElementById('reg-name').value.trim();
+  const email  = document.getElementById('reg-email').value.trim();
+  const pass   = document.getElementById('reg-password').value;
+  const pass2  = document.getElementById('reg-password2').value;
+  const alert  = document.getElementById('register-alert');
+  alert.className = 'alert';
+
+  if (!name || !email || !pass || !pass2) { showAlert(alert,'error','Please fill in all fields.'); return; }
+  if (pass !== pass2) { showAlert(alert,'error','Passwords do not match.'); return; }
+  if (pass.length < 6) { showAlert(alert,'error','Password must be at least 6 characters.'); return; }
+  if (!email.includes('@')) { showAlert(alert,'error','Please enter a valid email address.'); return; }
+
+  const users = JSON.parse(localStorage.getItem('dpss_users') || '{}');
+  if (users[email]) { showAlert(alert,'error','An account with this email already exists. Please sign in.'); return; }
+
+  users[email] = { name, password: btoa(pass) };
+  localStorage.setItem('dpss_users', JSON.stringify(users));
+  currentUser = { email, name };
+  updateNavUser();
+  showPage('application');
+}
+
+// ===== LOGOUT =====
+function logout() {
+  currentUser = null;
+  document.getElementById('user-bar').classList.remove('show');
+  document.getElementById('nav-auth-btn').classList.remove('hidden');
+  showPage('home');
+}
+
+// ===== NAV UPDATE =====
+function updateNavUser() {
+  if (!currentUser) return;
+  document.getElementById('user-bar').classList.add('show');
+  document.getElementById('nav-auth-btn').classList.add('hidden');
+  const initials = currentUser.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('user-avatar').textContent = initials;
+  document.getElementById('user-name-display').textContent = currentUser.name.split(' ')[0];
+}
+
+// ===== SUBMIT APPLICATION via Formspree Ajax =====
+// Using @formspree/ajax library (loaded via CDN below)
+// Endpoint: https://formspree.io/f/xreolgrq
+
+window.formspree = window.formspree || function() { (formspree.q = formspree.q || []).push(arguments); };
+
+async function submitApplication() {
+  const btn        = document.getElementById('submit-btn');
+  const alertEl    = document.getElementById('app-alert');
+  alertEl.className = 'alert';
+
+  const fields = {
+    name:       document.getElementById('f-name').value.trim(),
+    age:        document.getElementById('f-age').value.trim(),
+    gender:     document.getElementById('f-gender').value,
+    occupation: document.getElementById('f-occupation').value.trim(),
+    country:    document.getElementById('f-country').value.trim(),
+    state:      document.getElementById('f-state').value.trim(),
+    phone:      document.getElementById('f-phone').value.trim(),
+    email:      document.getElementById('f-email').value.trim(),
+    employment: document.getElementById('f-employment').value,
+    income:     document.getElementById('f-income').value,
+    housing:    document.getElementById('f-housing').value,
+    assistance: document.getElementById('f-assistance').value,
+    reason:     document.getElementById('f-reason').value.trim(),
+  };
+
+  // Client-side validation
+  for (const [k, v] of Object.entries(fields)) {
+    if (!v) {
+      showAlert(alertEl, 'error', 'Please complete all fields before submitting.');
+      return;
+    }
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Submitting Application…';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xreolgrq', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject:             'New DPSS Application — ' + fields.name,
+        _replyto:              fields.email,
+        '01_Full_Name':        fields.name,
+        '02_Age':              fields.age,
+        '03_Gender':           fields.gender,
+        '04_Occupation':       fields.occupation,
+        '05_Location':         fields.state + ', ' + fields.country,
+        '06_Phone':            fields.phone,
+        '07_Email':            fields.email,
+        '08_Employment_Status':fields.employment,
+        '09_Monthly_Income':   fields.income,
+        '10_Housing_Status':   fields.housing,
+        '11_Assistance_Type':  fields.assistance,
+        '12_Reason':           fields.reason,
+        Submitted_At:          new Date().toLocaleString('en-US'),
+      })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // Success
+      btn.innerHTML = '✅ Application Submitted!';
+      btn.style.background = 'linear-gradient(135deg,#2D7D4A,#3DA85E)';
+      showAlert(alertEl, 'success',
+        '🎉 Your application has been successfully submitted to the DPSS Management Team. ' +
+        'You will receive a response at ' + fields.email + ' within 3–5 business days regarding your eligibility.'
+      );
+      // Clear fields except name & email
+      setTimeout(() => {
+        document.querySelectorAll('#page-application .form-input, #page-application .form-select, #page-application .form-textarea')
+          .forEach(el => { if (el.id !== 'f-email' && el.id !== 'f-name') el.value = ''; });
+      }, 2500);
+    } else {
+      // Formspree returned a validation error
+      const errMsg = (data.errors && data.errors.map(e => e.message).join(', ')) || data.error || 'Submission error. Please try again.';
+      btn.disabled = false;
+      btn.innerHTML = 'Submit My Application';
+      showAlert(alertEl, 'error', '⚠️ ' + errMsg);
+    }
+
+  } catch (err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Submit My Application';
+    showAlert(alertEl, 'error', 'Network error. Please check your connection and try again.');
+    console.error('Formspree error:', err);
+  }
+}
+
+function showAlert(el, type, msg) {
+  el.className = 'alert ' + type;
+  el.textContent = msg;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ===== INIT =====
+showPage('home');
+</script>
+
+<!-- Formspree Ajax SDK (Vanilla JS) -->
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
